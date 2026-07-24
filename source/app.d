@@ -12,7 +12,7 @@ import api;
 // Implementierung des API-Interfaces
 class MyApiImpl : IMyApi {
     override string getStatus() {
-        return "REST-Service läuft erfolgreich auf der SAP BTP!";
+        return "REST-Service running on SAP BTP!";
     }
 
     override UserData createUser(string name, string email) {
