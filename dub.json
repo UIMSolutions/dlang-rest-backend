@@ -1,0 +1,8 @@
+{
+    "name": "dlang-rest-backend",
+    "description": "vibe.d REST-Service für SAP BTP",
+    "dependencies": {
+        "vibe-d:http": { "path": "deps/vibe.d/http" }
+    }
+}
+    

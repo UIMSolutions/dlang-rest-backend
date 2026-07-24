@@ -1,0 +1,1 @@
+web: ./dlang-rest-backend

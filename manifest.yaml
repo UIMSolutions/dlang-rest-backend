@@ -1,0 +1,7 @@
+---
+applications:
+- name: dlang-rest-backend
+  memory: 128M
+  disk_quota: 256M
+  instances: 1
+  buildpack: binary_buildpack
