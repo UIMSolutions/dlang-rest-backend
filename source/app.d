@@ -8,7 +8,7 @@ import std.process : environment;
 import std.conv : to;
 
 import api;
-
+@safe:
 // Implementierung des API-Interfaces
 class MyApiImpl : IMyApi {
     override string getStatus() {
