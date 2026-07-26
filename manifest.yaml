@@ -5,3 +5,35 @@ applications:
   disk_quota: 256M
   instances: 1
   buildpack: binary_buildpack
+
+modules:
+  # 1. Dein Dlang / vibe.d Backend
+  - name: dlang-rest-backend
+    type: binary
+    path: ./bin/dlang-rest-backend
+    provides:
+      - name: backend-api
+        properties:
+          url: ${default-url}
+
+  # 2. Der SAP AppRouter Node.js Service
+  - name: sap-approuter
+    type: nodejs
+    path: router
+    requires:
+      - name: xsuaa-service
+      - name: dlang-rest-backend
+        group: destinations
+        properties:
+          name: dlang-rest-backend
+          url: ~{url}
+          forwardAuthToken: true
+
+resources:
+  # 3. Der XSUAA-Service
+  - name: xsuaa-service
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: xsuaa
+      service-plan: application
+      path: ./xs-security.json
